@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ee4761fe98d46aa863da97ea009497cf7e9038595e69833d6983e4be7e99b655",
-      "source": {
-        "revision": "5d73a383b99f680d4bff35516a7da561133f3946",
-        "path": "README.md",
-        "sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Printed pp. 90–91 (PDF pp. 86–87). The prime sequence and gap inequality appear at the foot of p. 90. The question at the top of p. 91 reads “Is it true that the limit is actually infinite?”",
-        "prior_credit": "Bernd Richter established the positive lower bound in 1976. Paul Erdős and Ronald L. Graham recorded the infinite-limit question in their 1980 monograph. The Formal Conjectures Authors supplied the upstream Lean statement."
-      },
       "reading": {
         "en": {
           "statement": "Does the following limit hold for every prime sequence satisfying the assumptions?\n\n$$\n\\lim_{n\\to\\infty}\\frac{q_n}{n^2}=+\\infty.\n$$\n\nBernd Richter proved the lower bound $\\liminf_{n\\to\\infty}\\frac{q_n}{n^2}\\ge 1/S$ with $S=2.84010\\ldots$. The Erdős Problems index lists the infinite-limit question as open.",
@@ -36,7 +23,44 @@
           "title": "间距不减的素数序列是否必然超二次增长（埃尔德什第 455 题）",
           "value": "若命题成立，每个间距不减的素数序列最终都会超过其下标平方的任意固定正倍数，从而加强 Richter 的二次下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "首个差比较从原书下标二开始。零基分母在初项为零，尾部极限对这一项不敏感。",
+        "correspondence": {
+          "conclusion": "对每个满足假设的序列，正规化值最终超过任意给定的实数阈值。",
+          "correspondence": "把原书的一基序列平移成零基序列。两个正规化值在尾部相差一个趋于一的正因子。",
+          "definitions": "序列每项是素数，比较的是该序列相继两项的差，极限考察序列值除以下标的平方。",
+          "hypotheses": "对任意无穷素数序列，要求各项严格递增，并要求每个可比较的相邻差非递减。",
+          "reviewer": "site-review-ypIelIyDorYSldy0KL1HteImnRq2E5gE1F8l6qu_unA",
+          "scope": "命题及否定直接回答原书的全称问题。Richter 的正下界及后来文献作为研究背景。",
+          "source_statement": "ErGr80 印本第九十页末定义序列和间距。第九十一页首在引用 Richter 下界后问极限是否为无穷。"
+        },
+        "dependencies": "使用 Mathlib 的严格单调、素数和滤子定义，以及正因子趋于一时保持趋于正无穷的基本极限性质。",
+        "domains": "序列定义在自然数上，取值为自然数素数，正规化及比较阈值取实数。",
+        "evidence": {
+          "audit_sha256": "c51fefbd90642beb2818f22bee8923543546c7fdb1acc1e35986ddb3d2ce36aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "abba670055068f65533db961f60fc246294096fe395b5b7eaee7f109bda24c80"
+        },
+        "nonvacuity": "可从任意素数对出发，每步借素数无界性取足够大的下一素数，使新差至少与前差一样大。",
+        "preparer": "site-publication-5d73a383b99f680d4bff35516a7da561133f3946",
+        "reviewer": "site-review-ypIelIyDorYSldy0KL1HteImnRq2E5gE1F8l6qu_unA",
+        "source_sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700",
+        "target_digest": "ee4761fe98d46aa863da97ea009497cf7e9038595e69833d6983e4be7e99b655"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Printed pp. 90–91 (PDF pp. 86–87). The prime sequence and gap inequality appear at the foot of p. 90. The question at the top of p. 91 reads “Is it true that the limit is actually infinite?”",
+        "path": "README.md",
+        "prior_credit": "Bernd Richter established the positive lower bound in 1976. Paul Erdős and Ronald L. Graham recorded the infinite-limit question in their 1980 monograph. The Formal Conjectures Authors supplied the upstream Lean statement.",
+        "revision": "5d73a383b99f680d4bff35516a7da561133f3946",
+        "sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700"
+      },
+      "state": "ready",
+      "target_digest": "ee4761fe98d46aa863da97ea009497cf7e9038595e69833d6983e4be7e99b655"
     }
   }
 }

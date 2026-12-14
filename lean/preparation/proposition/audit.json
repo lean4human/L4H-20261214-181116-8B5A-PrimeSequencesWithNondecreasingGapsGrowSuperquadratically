@@ -1,0 +1,37 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 下标零参与首次差比较，正好对应原书第二项左右的第一个差比较。",
+      "clause": "prime-sequence-and-gaps",
+      "conclusion": "这些假设恰定义原文要求接受下文发散检验的所有序列，允许跳过其他素数。",
+      "definitions": "每项使用自然数素数谓词。两次减法使用所选序列连续三项的数值。",
+      "dependencies": "Mathlib 的 StrictMono 与 Nat.Prime 提供基本定义。用严格递增排除自然数差截断。",
+      "hypotheses": "严格递增令两个自然数差均等于普通正整数差。差比较允许相等。",
+      "nonvacuity": "由素数无界性，可在任意已有合格有限前缀后挑选足够大的下一素数。",
+      "quantifiers": "外层量词取遍所有无穷自然数序列，内层遍历零基的每一项及每个相邻差比较。",
+      "scope_and_credit": "原文是 Erdős 与 Graham 专著第九十页脚的序列假设，Lean 表述沿用固定的 Formal Conjectures 声明。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零下标单项与极限无关。正下标上的两套正规化相差趋于一的正因子。",
+      "clause": "quadratic-normalized-divergence",
+      "conclusion": "正规化值趋于正无穷，等价于最终超过任何固定的实数阈值。",
+      "definitions": "分子转换为实数，分母为实数域中下标的平方，源滤子和目标滤子均取上端。",
+      "dependencies": "使用实数除法和 Mathlib 的 Tendsto。尾部等价使用正因子趋于一时保持正无穷。",
+      "hypotheses": "此极限用于前一条指定的所有序列，沿自然数的整个尾部判断。",
+      "nonvacuity": "自然数尾部无界。若有限阈值沿无穷多项达不到要求，该滤子结论就失败。",
+      "quantifiers": "对任意实数阈值，可选择尾部截点，使每个更大的下标都达到该阈值要求。",
+      "scope_and_credit": "Erdős 与 Graham 于第九十一页提出发散问题。Richter 的定理给出有限的正下界，留在背景归功。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "abba670055068f65533db961f60fc246294096fe395b5b7eaee7f109bda24c80",
+  "repository": "lean4human/L4H-20261214-181116-8B5A-PrimeSequencesWithNondecreasingGapsGrowSuperquadratically",
+  "reviewer_operation": "site-review-ypIelIyDorYSldy0KL1HteImnRq2E5gE1F8l6qu_unA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本两页共同给出全称序列的假设和发散结论。平移下标可逆，且不改变相邻差及趋于无穷。证明目标给出每个序列的全阈值发散，证明否定给出一个合格序列和一个在任意远处仍达不到的阈值。",
+  "source_digest": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700",
+  "target_id": "proposition"
+}
