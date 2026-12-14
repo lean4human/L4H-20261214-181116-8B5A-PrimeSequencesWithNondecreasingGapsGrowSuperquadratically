@@ -1,0 +1,82 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $q_1<q_2<\\cdots$ be an infinite sequence of primes. For every integer $n\\ge 2$, assume\n\n$$\nq_{n+1}-q_n\\ge q_n-q_{n-1}.\n$$",
+      "id": "prime-sequence-and-gaps",
+      "lean_fragment": "∀ q : ℕ → ℕ, StrictMono q →\n    (∀ n, (q n).Prime ∧ q (n + 2) - q (n + 1) ≥ q (n + 1) - q n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following limit hold for every prime sequence satisfying the assumptions?\n\n$$\n\\lim_{n\\to\\infty}\\frac{q_n}{n^2}=+\\infty.\n$$",
+      "id": "quadratic-normalized-divergence",
+      "lean_fragment": "Tendsto (fun n : ℕ => (q n : ℝ) / n ^ 2) atTop atTop",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5d73a383b99f680d4bff35516a7da561133f3946",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement preserves the choice of prime sequence, every adjacent gap comparison and divergence of the normalized terms.",
+      "credit": "Paul Erdős and Ronald Graham recorded the question. Bernd Richter proved the earlier positive lower bound. The Formal Conjectures authors supplied the upstream Lean statement.",
+      "motivation": "A lower bound of quadratic size is known for increasing prime sequences whose gaps never decrease. The question asks whether every such sequence eventually exceeds every fixed quadratic multiple.",
+      "statement": "Does the following limit hold for every prime sequence satisfying the assumptions?\n\n$$\n\\lim_{n\\to\\infty}\\frac{q_n}{n^2}=+\\infty.\n$$\n\nBernd Richter proved the lower bound $\\liminf_{n\\to\\infty}\\frac{q_n}{n^2}\\ge 1/S$ with $S=2.84010\\ldots$. The Erdős Problems index lists the infinite-limit question as open.",
+      "title": "Superquadratic growth of prime sequences with nondecreasing gaps (Erdős Problem 455)"
+    },
+    "zh": {
+      "contribution": "形式化保留对素数序列的任意选择、每一对相邻差的比较，以及正规化后各项的发散要求。",
+      "credit": "Paul Erdős 与 Ronald Graham 记载了原问。Bernd Richter 证明了此前的正下界。Formal Conjectures 作者组提供了上游形式陈述。",
+      "motivation": "间距不减的递增素数序列已有二次量级的下界。原问考察每个这样的序列是否最终超过任意固定的二次倍数。",
+      "statement": "满足下列假设的每个素数序列是否都满足以下极限？\n\n$$\n\\lim_{n\\to\\infty}\\frac{q_n}{n^2}=+\\infty.\n$$\n\nBernd Richter 已证明下界 $\\liminf_{n\\to\\infty}\\frac{q_n}{n^2}\\ge 1/S$，其中 $S=2.84010\\ldots$。Erdős 问题索引将极限是否为无穷大的问题列为开放。",
+      "title": "间距不减的素数序列是否必然超二次增长（埃尔德什第 455 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-181116-8B5A-PrimeSequencesWithNondecreasingGapsGrowSuperquadratically",
+  "review_scope": {
+    "boundary_cases": "首个差比较从原书下标二开始。零基分母在初项为零，尾部极限对这一项不敏感。",
+    "correspondence": {
+      "conclusion": "对每个满足假设的序列，正规化值最终超过任意给定的实数阈值。",
+      "correspondence": "把原书的一基序列平移成零基序列。两个正规化值在尾部相差一个趋于一的正因子。",
+      "definitions": "序列每项是素数，比较的是该序列相继两项的差，极限考察序列值除以下标的平方。",
+      "hypotheses": "对任意无穷素数序列，要求各项严格递增，并要求每个可比较的相邻差非递减。",
+      "reviewer": "site-review-ypIelIyDorYSldy0KL1HteImnRq2E5gE1F8l6qu_unA",
+      "scope": "命题及否定直接回答原书的全称问题。Richter 的正下界及后来文献作为研究背景。",
+      "source_statement": "ErGr80 印本第九十页末定义序列和间距。第九十一页首在引用 Richter 下界后问极限是否为无穷。"
+    },
+    "dependencies": "使用 Mathlib 的严格单调、素数和滤子定义，以及正因子趋于一时保持趋于正无穷的基本极限性质。",
+    "domains": "序列定义在自然数上，取值为自然数素数，正规化及比较阈值取实数。",
+    "nonvacuity": "可从任意素数对出发，每步借素数无界性取足够大的下一素数，使新差至少与前差一样大。",
+    "preparer": "site-publication-5d73a383b99f680d4bff35516a7da561133f3946",
+    "reviewer": "site-review-ypIelIyDorYSldy0KL1HteImnRq2E5gE1F8l6qu_unA",
+    "source_sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700",
+    "target_digest": "ee4761fe98d46aa863da97ea009497cf7e9038595e69833d6983e4be7e99b655"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Printed pp. 90–91 (PDF pp. 86–87). The prime sequence and gap inequality appear at the foot of p. 90. The question at the top of p. 91 reads “Is it true that the limit is actually infinite?”",
+    "path": "README.md",
+    "prior_credit": "Bernd Richter established the positive lower bound in 1976. Paul Erdős and Ronald L. Graham recorded the infinite-limit question in their 1980 monograph. The Formal Conjectures Authors supplied the upstream Lean statement.",
+    "revision": "5d73a383b99f680d4bff35516a7da561133f3946",
+    "sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700"
+  },
+  "source_digest": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700",
+  "sources": {
+    "README.md": {
+      "sha256": "d609aa3d1650faae21a50a0069fb30d65f98d153608d21b3d2591e46f25ed700"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-\nCopyright 2026 The Formal Conjectures Authors.\n\nLicensed under the Apache License, Version 2.0 (the \"License\");\nyou may not use this file except in compliance with the License.\nYou may obtain a copy of the License at\n\n    https://www.apache.org/licenses/LICENSE-2.0\n\nUnless required by applicable law or agreed to in writing, software\ndistributed under the License is distributed on an \"AS IS\" BASIS,\nWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\nSee the License for the specific language governing permissions and\nlimitations under the License.\n-/\n\nopen Filter\n\n-- Adapted from Formal Conjectures Erdos455.erdos_455 at 9bc65daced6ad17f08f3fada894af359ce75c38b.\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ → ℕ, StrictMono q →\n    (∀ n, (q n).Prime ∧ q (n + 2) - q (n + 1) ≥ q (n + 1) - q n) →\n    Tendsto (fun n : ℕ => (q n : ℝ) / n ^ 2) atTop atTop\n",
+    "state": "preparing",
+    "target_digest": "ee4761fe98d46aa863da97ea009497cf7e9038595e69833d6983e4be7e99b655"
+  },
+  "target_id": "proposition"
+}
